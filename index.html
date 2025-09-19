@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GST Calculator</title>
+    <script src="jquery-3.7.1.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #eef2f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            width: 420px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        h2 {
+            text-align: center;
+            color: #1565c0;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #444;
+        }
+        input, select {
+            width: 90%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #bbb;
+            margin-top: 5px;
+        }
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: #1565c0;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0d47a1;
+        }
+        .invoice {
+            margin-top: 20px;
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 15px;
+            color: #0d47a1;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🧾 GST Invoice Calculator</h2>
+        <label>Enter Amount (₹)</label>
+        <input type="number" id="amount">
+
+        <label>Select GST %</label>
+        <select id="gst">
+            <option value="">Select</option>
+            <option value="5">5%</option>
+            <option value="12">12%</option>
+            <option value="18">18%</option>
+            <option value="28">28%</option>
+        </select>
+
+        <button id="calculate">Generate Invoice</button>
+        <div class="invoice" id="result"></div>
+    </div>
+
+    <script>
+        $(document).ready(function(){
+            $("#calculate").click(function(){
+                let amount = parseFloat($("#amount").val());
+                let gst = parseFloat($("#gst").val());
+
+                if(isNaN(amount) || isNaN(gst)){
+                    alert("⚠ Please enter amount and select GST %!");
+                    return;
+                }
+
+                let gstAmt = (amount * gst) / 100;
+                let total = amount + gstAmt;
+
+                $("#result").html(`
+                    💰 Base Amount: ₹${amount.toFixed(2)} <br>
+                    📊 GST (${gst}%): ₹${gstAmt.toFixed(2)} <br>
+                    🧾 Total Payable: ₹${total.toFixed(2)}
+                `);
+            });
+        });
+    </script>
+</body>
+</html>
